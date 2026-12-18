@@ -954,8 +954,7 @@ impl FluxoraGovernance {
 
         // Build Map index in a single O(n) pass; duplicates are detected via the map.
         let mut signer_index: Map<Address, bool> = Map::new(&env);
-        for i in 0..signers.len() {
-            let s = signers.get(i).unwrap();
+        for s in signers.iter() {
             if signer_index.contains_key(s.clone()) {
                 return Err(GovernanceError::DuplicateSigner);
             }
